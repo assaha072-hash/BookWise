@@ -1449,7 +1449,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 4.08,
     ratingsCount: 1200000,
     coverUrl: 'http://images.amazon.com/images/P/0142001740.01.LZZZZZZZ.jpg',
-    description: 'The Secret Life of Bees by Sue Monk Kidd, published by Viking. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'The Secret Life of Bees by Sue Monk Kidd, published by Viking.',
     editionType: 'canonical',
     features: {
       topics: ['south carolina', 'beekeeping', 'sisterhood', 'racism', 'healing'],
@@ -1471,7 +1471,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 4.07,
     ratingsCount: 720000,
     coverUrl: 'http://images.amazon.com/images/P/0060930535.01.LZZZZZZZ.jpg',
-    description: 'The Poisonwood Bible by Barbara Kingsolver, published by HarperFlamingo. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'The Poisonwood Bible by Barbara Kingsolver, published by HarperFlamingo.',
     editionType: 'canonical',
     features: {
       topics: ['congo', 'missionary', 'family tragedy', 'post-colonial', 'faith'],
@@ -1493,7 +1493,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 4.11,
     ratingsCount: 1450000,
     coverUrl: 'http://images.amazon.com/images/P/0764585145.01.LZZZZZZZ.jpg',
-    description: 'Water for Elephants by Sara Gruen, published by Algonquin Books. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'Water for Elephants by Sara Gruen, published by Algonquin Books.',
     editionType: 'canonical',
     features: {
       topics: ['circus', 'depression era', 'animals', 'veterinary', 'trains'],
@@ -1515,7 +1515,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 4.34,
     ratingsCount: 2900000,
     coverUrl: 'http://images.amazon.com/images/P/1594480001.01.LZZZZZZZ.jpg',
-    description: 'The Kite Runner by Khaled Hosseini, published by Riverhead Books. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'The Kite Runner by Khaled Hosseini, published by Riverhead Books.',
     editionType: 'canonical',
     features: {
       topics: ['afghanistan', 'guilt', 'friendship', 'kabul', 'redemption'],
@@ -1537,7 +1537,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 3.93,
     ratingsCount: 1450000,
     coverUrl: 'http://images.amazon.com/images/P/0156027321.01.LZZZZZZZ.jpg',
-    description: 'Life of Pi by Yann Martel, published by Knopf Canada. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'Life of Pi by Yann Martel, published by Knopf Canada.',
     editionType: 'canonical',
     features: {
       topics: ['shipwreck', 'bengal tiger', 'pacific ocean', 'faith', 'survival'],
@@ -1559,7 +1559,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 4.14,
     ratingsCount: 1850000,
     coverUrl: 'http://images.amazon.com/images/P/0679781587.01.LZZZZZZZ.jpg',
-    description: 'Memoirs of a Geisha by Arthur Golden, published by Knopf. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'Memoirs of a Geisha by Arthur Golden, published by Knopf.',
     editionType: 'canonical',
     features: {
       topics: ['kyoto', 'geisha', 'japan', 'wwii', 'tradition'],
@@ -1581,7 +1581,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 3.99,
     ratingsCount: 1700000,
     coverUrl: 'http://images.amazon.com/images/P/015602943X.01.LZZZZZZZ.jpg',
-    description: 'The Time Traveler\'s Wife by Audrey Niffenegger, published by MacAdam/Cage. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'The Time Traveler\'s Wife by Audrey Niffenegger, published by MacAdam/Cage.',
     editionType: 'canonical',
     features: {
       topics: ['time travel', 'marriage', 'chicago', 'genetic disorder', 'fate'],
@@ -1603,7 +1603,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 4.39,
     ratingsCount: 2100000,
     coverUrl: 'http://images.amazon.com/images/P/0375842209.01.LZZZZZZZ.jpg',
-    description: 'The Book Thief by Markus Zusak, published by Picador / Knopf. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'The Book Thief by Markus Zusak, published by Picador / Knopf.',
     editionType: 'canonical',
     features: {
       topics: ['wwii germany', 'death narrator', 'books', 'accordion', 'stealing'],
@@ -1625,7 +1625,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 3.85,
     ratingsCount: 2200000,
     coverUrl: 'http://images.amazon.com/images/P/0316666343.01.LZZZZZZZ.jpg',
-    description: 'The Lovely Bones by Alice Sebold, published by Little, Brown. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'The Lovely Bones by Alice Sebold, published by Little, Brown.',
     editionType: 'canonical',
     features: {
       topics: ['afterlife', 'grief', 'family', 'heaven', 'investigation'],
@@ -1647,7 +1647,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 4.02,
     ratingsCount: 640000,
     coverUrl: 'http://images.amazon.com/images/P/0312422156.01.LZZZZZZZ.jpg',
-    description: 'Middlesex by Jeffrey Eugenides, published by Farrar, Straus & Giroux. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'Middlesex by Jeffrey Eugenides, published by Farrar, Straus & Giroux.',
     editionType: 'canonical',
     features: {
       topics: ['detroit', 'greek-american', 'identity', 'intersex', 'family saga'],
@@ -1669,7 +1669,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 3.99,
     ratingsCount: 810000,
     coverUrl: 'http://images.amazon.com/images/P/0307387895.01.LZZZZZZZ.jpg',
-    description: 'The Road by Cormac McCarthy, published by Alfred A. Knopf. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'The Road by Cormac McCarthy, published by Alfred A. Knopf.',
     editionType: 'canonical',
     features: {
       topics: ['father and son', 'post-apocalypse', 'ash', 'survival', 'bleak'],
@@ -1691,7 +1691,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 4.29,
     ratingsCount: 580000,
     coverUrl: 'http://images.amazon.com/images/P/0143034901.01.LZZZZZZZ.jpg',
-    description: 'The Shadow of the Wind by Carlos Ruiz Zafón, published by Penguin. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'The Shadow of the Wind by Carlos Ruiz Zafón, published by Penguin.',
     editionType: 'canonical',
     features: {
       topics: ['barcelona', 'cemetery of forgotten books', 'mystery', 'love', 'gothic'],
@@ -1713,7 +1713,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 3.91,
     ratingsCount: 720000,
     coverUrl: 'http://images.amazon.com/images/P/0452282152.01.LZZZZZZZ.jpg',
-    description: 'Girl with a Pearl Earring by Tracy Chevalier, published by Dutton. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'Girl with a Pearl Earring by Tracy Chevalier, published by Dutton.',
     editionType: 'canonical',
     features: {
       topics: ['vermeer', 'delft', 'painting', 'servant girl', '17th century'],
@@ -1735,7 +1735,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 4.19,
     ratingsCount: 610000,
     coverUrl: 'http://images.amazon.com/images/P/0312195516.01.LZZZZZZZ.jpg',
-    description: 'The Red Tent by Anita Diamant, published by St. Martin\'s Press. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'The Red Tent by Anita Diamant, published by St. Martin\'s Press.',
     editionType: 'canonical',
     features: {
       topics: ['dinah', 'jacob', 'biblical fiction', 'womanhood', 'ancient world'],
@@ -1757,7 +1757,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 3.96,
     ratingsCount: 320000,
     coverUrl: 'http://images.amazon.com/images/P/0060188731.01.LZZZZZZZ.jpg',
-    description: 'Bel Canto by Ann Patchett, published by HarperCollins. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'Bel Canto by Ann Patchett, published by HarperCollins.',
     editionType: 'canonical',
     features: {
       topics: ['opera', 'hostage crisis', 'south america', 'music', 'romance'],
@@ -1779,7 +1779,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 3.79,
     ratingsCount: 140000,
     coverUrl: 'http://images.amazon.com/images/P/0375703861.01.LZZZZZZZ.jpg',
-    description: 'White Teeth by Zadie Smith, published by Hamish Hamilton. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'White Teeth by Zadie Smith, published by Hamish Hamilton.',
     editionType: 'canonical',
     features: {
       topics: ['london', 'immigrants', 'multiculturalism', 'family', 'wit'],
@@ -1801,7 +1801,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 4.05,
     ratingsCount: 590000,
     coverUrl: 'http://images.amazon.com/images/P/1400078776.01.LZZZZZZZ.jpg',
-    description: 'Never Let Me Go by Kazuo Ishiguro, published by Faber and Faber. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'Never Let Me Go by Kazuo Ishiguro, published by Faber and Faber.',
     editionType: 'canonical',
     features: {
       topics: ['hailsham', 'clones', 'boarding school', 'dystopia', 'melancholy'],
@@ -1823,7 +1823,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 4.04,
     ratingsCount: 820000,
     coverUrl: 'http://images.amazon.com/images/P/0060837020.01.LZZZZZZZ.jpg',
-    description: 'The Bell Jar by Sylvia Plath, published by Heinemann. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'The Bell Jar by Sylvia Plath, published by Heinemann.',
     editionType: 'canonical',
     features: {
       topics: ['esther greenwood', 'depression', 'new york', 'madness', 'identity'],
@@ -1845,7 +1845,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 3.92,
     ratingsCount: 530000,
     coverUrl: 'http://images.amazon.com/images/P/038572179X.01.LZZZZZZZ.jpg',
-    description: 'Atonement by Ian McEwan, published by Jonathan Cape. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'Atonement by Ian McEwan, published by Jonathan Cape.',
     editionType: 'canonical',
     features: {
       topics: ['guilt', 'briony tallis', 'wwii', 'dunkirk', 'regret'],
@@ -1867,7 +1867,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 4.01,
     ratingsCount: 1050000,
     coverUrl: 'http://images.amazon.com/images/P/0385486804.01.LZZZZZZZ.jpg',
-    description: 'Into the Wild by Jon Krakauer, published by Villard. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'Into the Wild by Jon Krakauer, published by Villard.',
     editionType: 'canonical',
     features: {
       topics: ['chris mccandless', 'alaska', 'wilderness', 'survival', 'idealism'],
@@ -1889,7 +1889,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 3.76,
     ratingsCount: 170000,
     coverUrl: 'http://images.amazon.com/images/P/0060938455.01.LZZZZZZZ.jpg',
-    description: 'Fast Food Nation by Eric Schlosser, published by Houghton Mifflin. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'Fast Food Nation by Eric Schlosser, published by Houghton Mifflin.',
     editionType: 'canonical',
     features: {
       topics: ['fast food', 'meatpacking', 'industry', 'american diet', 'investigative'],
@@ -1911,7 +1911,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 4.03,
     ratingsCount: 260000,
     coverUrl: 'http://images.amazon.com/images/P/0553380958.01.LZZZZZZZ.jpg',
-    description: 'Snow Crash by Neal Stephenson, published by Bantam Spectra. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'Snow Crash by Neal Stephenson, published by Bantam Spectra.',
     editionType: 'canonical',
     features: {
       topics: ['metaverse', 'hiro protagonist', 'sumerian', 'hackers', 'pizza delivery'],
@@ -1933,7 +1933,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 4.25,
     ratingsCount: 680000,
     coverUrl: 'http://images.amazon.com/images/P/0060853980.01.LZZZZZZZ.jpg',
-    description: 'Good Omens by Neil Gaiman & Terry Pratchett, published by Workman Publishing. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'Good Omens by Neil Gaiman & Terry Pratchett, published by Workman Publishing.',
     editionType: 'canonical',
     features: {
       topics: ['apocalypse', 'crowley and aziraphale', 'antichrist', 'wit', 'angel and demon'],
@@ -1955,7 +1955,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 4.18,
     ratingsCount: 250000,
     coverUrl: 'http://images.amazon.com/images/P/039592720X.01.LZZZZZZZ.jpg',
-    description: 'Interpreter of Maladies by Jhumpa Lahiri, published by Houghton Mifflin. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'Interpreter of Maladies by Jhumpa Lahiri, published by Houghton Mifflin.',
     editionType: 'canonical',
     features: {
       topics: ['indian american', 'immigrants', 'bengali', 'marriage', 'displacement'],
@@ -1977,7 +1977,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 4.22,
     ratingsCount: 380000,
     coverUrl: 'http://images.amazon.com/images/P/0767908171.01.LZZZZZZZ.jpg',
-    description: 'A Short History of Nearly Everything by Bill Bryson, published by Broadway Books. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'A Short History of Nearly Everything by Bill Bryson, published by Broadway Books.',
     editionType: 'canonical',
     features: {
       topics: ['cosmos', 'geology', 'evolution', 'physics', 'accessible science'],
@@ -1999,7 +1999,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 4.14,
     ratingsCount: 880000,
     coverUrl: 'http://images.amazon.com/images/P/076790592X.01.LZZZZZZZ.jpg',
-    description: 'Tuesdays with Morrie by Mitch Albom, published by Doubleday. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'Tuesdays with Morrie by Mitch Albom, published by Doubleday.',
     editionType: 'canonical',
     features: {
       topics: ['morrie schwartz', 'life lessons', 'als', 'mentor', 'wisdom'],
@@ -2021,7 +2021,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 3.97,
     ratingsCount: 650000,
     coverUrl: 'http://images.amazon.com/images/P/1401308589.01.LZZZZZZZ.jpg',
-    description: 'The Five People You Meet in Heaven by Mitch Albom, published by Hyperion. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'The Five People You Meet in Heaven by Mitch Albom, published by Hyperion.',
     editionType: 'canonical',
     features: {
       topics: ['eddie amusement park', 'afterlife', 'forgiveness', 'destiny', 'meaning'],
@@ -2043,7 +2043,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 3.9,
     ratingsCount: 240000,
     coverUrl: 'http://images.amazon.com/images/P/1400034779.01.LZZZZZZZ.jpg',
-    description: 'The No. 1 Ladies\' Detective Agency by Alexander McCall Smith, published by Polygon. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'The No. 1 Ladies\' Detective Agency by Alexander McCall Smith, published by Polygon.',
     editionType: 'canonical',
     features: {
       topics: ['botswana', 'precious ramotswe', 'detective', 'gentle wisdom', 'kindness'],
@@ -2065,7 +2065,7 @@ export const BOOKS_DATASET: Book[] = [
     rating: 4.13,
     ratingsCount: 2150000,
     coverUrl: 'http://images.amazon.com/images/P/0544336267.01.LZZZZZZZ.jpg',
-    description: 'The Giver by Lois Lowry, published by Houghton Mifflin. A prominent work in the Book-Crossing and Goodreads literature corpus.',
+    description: 'The Giver by Lois Lowry, published by Houghton Mifflin.',
     editionType: 'canonical',
     features: {
       topics: ['jonas', 'sameness', 'memories', 'ceremony of twelve', 'color'],

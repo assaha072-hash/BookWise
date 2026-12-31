@@ -358,13 +358,16 @@ export const SearchAndRecommend: React.FC<SearchAndRecommendProps> = ({
         <div className="relative p-6 sm:p-10 max-w-4xl space-y-6">
           <div className="space-y-2">
             <div className="text-xs font-mono uppercase tracking-widest text-amber-300">
-              Original Hybrid Recommender Engine
+              BOOK DISCOVERY &amp; RECOMMENDATIONS
             </div>
             <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white text-balance">
-              Find literature connected by co-reading patterns &amp; semantic relevance.
+              Discover Your Next Great Read.
             </h1>
-            <p className="text-sm sm:text-base text-stone-300 max-w-2xl font-light leading-relaxed">
-              Trained on Book-Crossing &amp; Google Colab interaction matrices with live Open Library catalog lookup, canonical title resolution, and strict quality thresholds.
+            <p className="text-sm sm:text-base text-stone-200 max-w-2xl font-light leading-relaxed">
+              Explore books connected by reader interests and content similarity.
+            </p>
+            <p className="text-xs sm:text-sm text-stone-400 max-w-2xl font-light">
+              Thoughtful recommendations. Relevant discoveries. A better way to explore books.
             </p>
           </div>
 
@@ -379,7 +382,7 @@ export const SearchAndRecommend: React.FC<SearchAndRecommendProps> = ({
                   onFocus={() => setIsInputFocused(true)}
                   onBlur={() => setTimeout(() => setIsInputFocused(false), 260)}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search any book title or author (e.g. Atomic Habits, Sherlock Holmes, Hobbit)..."
+                  placeholder="Search by title or author (e.g. Atomic Habits, Sherlock Holmes, The Hobbit)..."
                   className="w-full pl-12 pr-28 py-3.5 bg-white/10 dark:bg-black/30 backdrop-blur-md border border-white/20 rounded-xl text-white placeholder-stone-400 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all"
                 />
                 <button
@@ -408,7 +411,7 @@ export const SearchAndRecommend: React.FC<SearchAndRecommendProps> = ({
                 }`}
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
-                <span>Model Tuning</span>
+                <span>Preferences</span>
               </button>
             </form>
 
@@ -422,7 +425,7 @@ export const SearchAndRecommend: React.FC<SearchAndRecommendProps> = ({
                   {isLoadingSuggestions && (
                     <span className="flex items-center gap-1 text-amber-600 dark:text-amber-400">
                       <Loader2 className="w-3 h-3 animate-spin" />
-                      Searching global catalog...
+                      Searching catalog...
                     </span>
                   )}
                 </div>
@@ -452,7 +455,7 @@ export const SearchAndRecommend: React.FC<SearchAndRecommendProps> = ({
 
             {/* Quick Seeds */}
             <div className="flex items-center gap-2 mt-3 flex-wrap text-xs text-stone-300">
-              <span className="text-stone-400">Quick Test Titles:</span>
+              <span className="text-stone-400">Popular Picks:</span>
               {quickSeeds.map((seed) => (
                 <button
                   key={seed}
@@ -476,10 +479,10 @@ export const SearchAndRecommend: React.FC<SearchAndRecommendProps> = ({
           <div className="flex items-center justify-between pb-3 border-b border-stone-200 dark:border-slate-800">
             <div>
               <h3 className="font-serif text-lg font-bold text-stone-900 dark:text-stone-100">
-                Hybrid Model Hyperparameters &amp; Quality Gates
+                Recommendation Preferences
               </h3>
               <p className="text-xs text-stone-500 dark:text-stone-400">
-                Configure collaborative vs content-based balance and enforce validation criteria 1 through 5.
+                Adjust how strictly matches are filtered and how results are balanced.
               </p>
             </div>
             <button
@@ -491,42 +494,42 @@ export const SearchAndRecommend: React.FC<SearchAndRecommendProps> = ({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-xs">
-            {/* Colab Original Hybrid Weights Display */}
+            {/* Recommendation Balance */}
             <div className="space-y-2 p-3.5 bg-stone-50 dark:bg-slate-800/40 rounded-lg border border-stone-200 dark:border-slate-800">
               <div className="flex justify-between items-center">
                 <span className="font-semibold text-stone-800 dark:text-stone-200">
-                  Colab Hybrid Ensemble Weights
+                  Recommendation Balance
                 </span>
                 <span className="font-mono text-stone-500 text-[11px]">
-                  40% CF / 40% CB / 20% Pop
+                  Blended Ranking
                 </span>
               </div>
               <div className="space-y-1.5 text-[11px] text-stone-600 dark:text-stone-400 font-mono">
                 <div className="flex justify-between">
-                  <span>Collaborative (w_cf):</span>
-                  <span className="font-bold text-indigo-600 dark:text-indigo-400">{config.w_cf.toFixed(2)}</span>
+                  <span>Reader Interest:</span>
+                  <span className="font-bold text-indigo-600 dark:text-indigo-400">{Math.round(config.w_cf * 100)}%</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Content TF-IDF (w_cb):</span>
-                  <span className="font-bold text-emerald-600 dark:text-emerald-400">{config.w_cb.toFixed(2)}</span>
+                  <span>Content Similarity:</span>
+                  <span className="font-bold text-emerald-600 dark:text-emerald-400">{Math.round(config.w_cb * 100)}%</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Bayesian Popularity (w_pop):</span>
-                  <span className="font-bold text-amber-600 dark:text-amber-400">{config.w_pop.toFixed(2)}</span>
+                  <span>Reader Popularity:</span>
+                  <span className="font-bold text-amber-600 dark:text-amber-400">{Math.round(config.w_pop * 100)}%</span>
                 </div>
               </div>
               <p className="text-[10px] text-stone-500 leading-tight pt-1 border-t border-stone-200 dark:border-slate-700">
-                Formula: Score = 0.40 &middot; CF + 0.40 &middot; CB + 0.20 &middot; Pop (Bayesian m=50, C=7.63).
+                Balances shared reader interest, book themes, and overall popularity.
               </p>
             </div>
 
-            {/* Confidence Threshold tau */}
+            {/* Minimum Relevance Score */}
             <div className="space-y-2 p-3.5 bg-stone-50 dark:bg-slate-800/40 rounded-lg border border-stone-200 dark:border-slate-800">
               <div className="flex justify-between items-center">
                 <span className="font-semibold text-stone-800 dark:text-stone-200">
-                  Strict Cutoff Threshold (&tau; = {config.confidenceThreshold.toFixed(2)})
+                  Minimum Relevance ({config.confidenceThreshold.toFixed(2)})
                 </span>
-                <span className="font-mono text-stone-500">Rule 5 Active</span>
+                <span className="font-mono text-stone-500">Active</span>
               </div>
               <input
                 type="range"
@@ -538,14 +541,14 @@ export const SearchAndRecommend: React.FC<SearchAndRecommendProps> = ({
                 className="w-full accent-amber-600"
               />
               <p className="text-[11px] text-stone-500 leading-tight">
-                Returns fewer than 10 results if reliable scores drop below &tau; to prevent irrelevant padding.
+                Shows fewer than 10 books when closer matches fall below this level, keeping results relevant.
               </p>
             </div>
 
-            {/* Quality Feature Toggles */}
+            {/* Quality Filters */}
             <div className="space-y-2.5 p-3.5 bg-stone-50 dark:bg-slate-800/40 rounded-lg border border-stone-200 dark:border-slate-800">
               <span className="font-semibold text-stone-800 dark:text-stone-200 block">
-                Quality Validation Enforcements
+                Quality Filters
               </span>
               <label className="flex items-center gap-2 cursor-pointer text-stone-700 dark:text-stone-300">
                 <input
@@ -554,7 +557,7 @@ export const SearchAndRecommend: React.FC<SearchAndRecommendProps> = ({
                   onChange={(e) => setConfig({ ...config, penalizeAuthorOnly: e.target.checked })}
                   className="rounded text-amber-600"
                 />
-                <span>Rule 2: Penalize Author Similarity Alone</span>
+                <span>Limit same-author matches without shared themes</span>
               </label>
               <label className="flex items-center gap-2 cursor-pointer text-stone-700 dark:text-stone-300">
                 <input
@@ -563,7 +566,7 @@ export const SearchAndRecommend: React.FC<SearchAndRecommendProps> = ({
                   onChange={(e) => setConfig({ ...config, canonicalMatching: e.target.checked })}
                   className="rounded text-amber-600"
                 />
-                <span>Rule 3: Canonical Title Matching</span>
+                <span>Prefer standard book editions</span>
               </label>
               <label className="flex items-center gap-2 cursor-pointer text-stone-700 dark:text-stone-300">
                 <input
@@ -572,7 +575,7 @@ export const SearchAndRecommend: React.FC<SearchAndRecommendProps> = ({
                   onChange={(e) => setConfig({ ...config, deduplicateEditions: e.target.checked })}
                   className="rounded text-amber-600"
                 />
-                <span>Rule 4: Deduplicate Editions</span>
+                <span>Combine duplicate editions</span>
               </label>
               <label className="flex items-center gap-2 cursor-pointer text-stone-700 dark:text-stone-300">
                 <input
@@ -581,7 +584,7 @@ export const SearchAndRecommend: React.FC<SearchAndRecommendProps> = ({
                   onChange={(e) => setConfig({ ...config, excludeNonBooks: e.target.checked })}
                   className="rounded text-amber-600"
                 />
-                <span>Rule 4: Exclude Non-Books (Cassettes/Calendars)</span>
+                <span>Hide non-book items (guides, calendars, audio)</span>
               </label>
             </div>
           </div>
@@ -593,10 +596,10 @@ export const SearchAndRecommend: React.FC<SearchAndRecommendProps> = ({
         <div className="p-10 text-center bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 rounded-xl space-y-3">
           <BookX className="w-10 h-10 text-stone-400 mx-auto" />
           <h3 className="font-serif text-xl font-bold text-stone-900 dark:text-stone-100">
-            No matching book found for &ldquo;{notFoundQuery}&rdquo;
+            We couldn&apos;t find &ldquo;{notFoundQuery}&rdquo;
           </h3>
           <p className="text-xs text-stone-500 dark:text-stone-400 max-w-md mx-auto">
-            Try checking the spelling, entering the author&apos;s name, or choosing one of the benchmark titles above.
+            Check the spelling, search by the author&apos;s name, or choose one of the popular picks above.
           </p>
         </div>
       )}
@@ -611,16 +614,16 @@ export const SearchAndRecommend: React.FC<SearchAndRecommendProps> = ({
               <div className="space-y-1">
                 <div className="flex items-center gap-2 text-xs text-stone-500 dark:text-stone-400">
                   <span className="font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">
-                    Resolved Canonical Work
+                    Verified Book Edition
                   </span>
                   <span aria-hidden="true">·</span>
-                  <span>Rule 3 Enforced</span>
+                  <span>Standard Edition</span>
                   {isSearching && (
                     <>
                       <span aria-hidden="true">·</span>
                       <span className="inline-flex items-center gap-1 text-indigo-600 dark:text-indigo-400">
                         <Loader2 className="w-3 h-3 animate-spin" />
-                        Fetching related peers...
+                        Finding similar books...
                       </span>
                     </>
                   )}
@@ -639,25 +642,25 @@ export const SearchAndRecommend: React.FC<SearchAndRecommendProps> = ({
                 </div>
                 {selectedTarget.editionType !== 'canonical' && (
                   <div className="text-[11px] text-amber-600 dark:text-amber-400">
-                    Notice: Special edition &ldquo;{selectedTarget.title}&rdquo; requested; recommender resolves its canonical work footprint.
+                    Showing recommendations based on the standard edition for &ldquo;{selectedTarget.title}&rdquo;.
                   </div>
                 )}
               </div>
             </div>
 
-            {/* Audit Badges for this query */}
+            {/* Quality summary badges for this search */}
             <div className="flex flex-wrap sm:flex-col gap-2 shrink-0 text-xs font-mono">
               <div className="px-2.5 py-1 bg-white dark:bg-slate-800 rounded border border-stone-200 dark:border-slate-700 flex items-center gap-1.5 text-stone-700 dark:text-stone-300">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                <span>Canonical Edition: {selectedTarget.year}</span>
+                <span>First Published: {selectedTarget.year}</span>
               </div>
               <div className="px-2.5 py-1 bg-white dark:bg-slate-800 rounded border border-stone-200 dark:border-slate-700 flex items-center gap-1.5 text-stone-700 dark:text-stone-300">
                 <CopyX className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                <span>{recommendationResults.benchmarkStats.duplicatesRemovedCount} Duplicates Merged</span>
+                <span>{recommendationResults.benchmarkStats.duplicatesRemovedCount} Duplicate Editions Combined</span>
               </div>
               <div className="px-2.5 py-1 bg-white dark:bg-slate-800 rounded border border-stone-200 dark:border-slate-700 flex items-center gap-1.5 text-stone-700 dark:text-stone-300">
                 <FilterX className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
-                <span>{recommendationResults.benchmarkStats.nonBooksRemovedCount} Non-Books Filtered</span>
+                <span>{recommendationResults.benchmarkStats.nonBooksRemovedCount} Non-Books Removed</span>
               </div>
             </div>
           </div>
@@ -674,7 +677,7 @@ export const SearchAndRecommend: React.FC<SearchAndRecommendProps> = ({
                 </span>
               </div>
               <p className="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
-                Rule 5 compliant: Returning {recommendationResults.retained.length} high-confidence recommendations (&ge; {config.confidenceThreshold.toFixed(2)}) rather than padding to 10 with irrelevant titles.
+                Showing {recommendationResults.retained.length} relevant matches (score &ge; {config.confidenceThreshold.toFixed(2)}) instead of filling the list with unrelated titles.
               </p>
             </div>
 
@@ -687,7 +690,7 @@ export const SearchAndRecommend: React.FC<SearchAndRecommendProps> = ({
                     : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white'
                 }`}
               >
-                Retained ({recommendationResults.retained.length})
+                Recommended Books ({recommendationResults.retained.length})
               </button>
               <button
                 onClick={() => setViewMode('suppressed')}
@@ -697,7 +700,7 @@ export const SearchAndRecommend: React.FC<SearchAndRecommendProps> = ({
                     : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white'
                 }`}
               >
-                Suppressed by Cutoff ({recommendationResults.suppressedByThreshold.length})
+                Below Relevance Threshold ({recommendationResults.suppressedByThreshold.length})
               </button>
               <button
                 onClick={() => setViewMode('duplicates')}
@@ -707,7 +710,7 @@ export const SearchAndRecommend: React.FC<SearchAndRecommendProps> = ({
                     : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white'
                 }`}
               >
-                Filtered Duplicates &amp; Non-Books (
+                Duplicates &amp; Irrelevant Items Removed (
                 {recommendationResults.filteredDuplicates.length + recommendationResults.filteredNonBooks.length})
               </button>
             </div>
@@ -720,10 +723,10 @@ export const SearchAndRecommend: React.FC<SearchAndRecommendProps> = ({
                 <div className="p-12 text-center bg-stone-50 dark:bg-slate-900 rounded-xl border border-stone-200 dark:border-slate-800">
                   <Sparkles className="w-8 h-8 text-stone-400 mx-auto mb-3" />
                   <h4 className="font-serif text-lg font-bold text-stone-900 dark:text-stone-100">
-                    No recommendations above threshold &tau; = {config.confidenceThreshold}
+                    No books meet the relevance threshold ({config.confidenceThreshold.toFixed(2)})
                   </h4>
                   <p className="text-xs text-stone-500 mt-1 max-w-md mx-auto">
-                    Per Quality Rule 5, the model strictly refuses to display irrelevant low-similarity books. Try lowering &tau; in Model Tuning.
+                    To keep suggestions meaningful, low-relevance titles are hidden. Try lowering the threshold in Preferences.
                   </p>
                 </div>
               ) : (
@@ -747,7 +750,7 @@ export const SearchAndRecommend: React.FC<SearchAndRecommendProps> = ({
           {viewMode === 'suppressed' && (
             <div className="space-y-4">
               <div className="p-4 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-lg text-xs text-amber-900 dark:text-amber-200">
-                <strong>Rule 5 Quality Assurance:</strong> The following {recommendationResults.suppressedByThreshold.length} candidates were evaluated but excluded because their hybrid score fell below &tau; = {config.confidenceThreshold.toFixed(2)}. In unvalidated systems, these are carelessly appended to fill a quota of 10 results.
+                <strong>Quality Standard:</strong> These {recommendationResults.suppressedByThreshold.length} titles were reviewed but left out because their match score fell below {config.confidenceThreshold.toFixed(2)}. This prevents unrelated books from filling out the list.
               </div>
 
               <div className="divide-y divide-stone-200 dark:divide-slate-800 border border-stone-200 dark:border-slate-800 rounded-lg overflow-hidden bg-white dark:bg-slate-900">
@@ -774,7 +777,7 @@ export const SearchAndRecommend: React.FC<SearchAndRecommendProps> = ({
                         Score: {item.scores.hybridScore.toFixed(3)}
                       </div>
                       <div className="text-[11px] text-rose-600 dark:text-rose-400">
-                        Below &tau; threshold ({config.confidenceThreshold.toFixed(2)})
+                        Below threshold ({config.confidenceThreshold.toFixed(2)})
                       </div>
                     </div>
                   </div>
@@ -787,7 +790,7 @@ export const SearchAndRecommend: React.FC<SearchAndRecommendProps> = ({
           {viewMode === 'duplicates' && (
             <div className="space-y-4">
               <div className="p-4 bg-stone-100 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 rounded-lg text-xs text-stone-700 dark:text-stone-300">
-                <strong>Rule 4 Quality Assurance:</strong> Non-book items (study guides, audio cassettes, calendars) and duplicate editions of retained books are purged before ranking.
+                <strong>Quality Standard:</strong> Non-book items (such as study guides, audio sets, and calendars) and duplicate editions are removed before ranking.
               </div>
 
               <div className="divide-y divide-stone-200 dark:divide-slate-800 border border-stone-200 dark:border-slate-800 rounded-lg overflow-hidden bg-white dark:bg-slate-900">
@@ -807,10 +810,10 @@ export const SearchAndRecommend: React.FC<SearchAndRecommendProps> = ({
 
                     <div className="text-right text-xs">
                       <span className="font-mono text-rose-600 dark:text-rose-400 font-medium">
-                        {item.filterStatus === 'filtered_non_book' ? 'Non-Book Excluded' : 'Duplicate Edition Merged'}
+                        {item.filterStatus === 'filtered_non_book' ? 'Non-Book Item Removed' : 'Duplicate Edition Combined'}
                       </span>
                       <div className="text-[11px] text-stone-500">
-                        {item.duplicateOf ? `Merged into: ${item.duplicateOf}` : 'Purged from dataset'}
+                        {item.duplicateOf ? `Combined with: ${item.duplicateOf}` : 'Excluded from recommendations'}
                       </div>
                     </div>
                   </div>

@@ -443,16 +443,16 @@ export function computeContentSimilarity(
     if (!penalizeAuthorOnly) {
       // NAIVE MODEL: Gives massive blind boost to same-author regardless of genre/book validity
       authorContribution = 0.55;
-      reasons.push(`Same author (${target.author}) [Naive unpenalized boost]`);
+      reasons.push(`Same author (${target.author}) [Unfiltered match]`);
     } else {
       // IMPROVED MODEL: Author boost is strictly conditional on genre/content relevance
       if (candidate.isNonBookItem || genreOverlap < 0.15) {
         authorContribution = 0.05;
         authorPenaltyApplied = true;
-        reasons.push(`Author match discounted: low genre/thematic relevance`);
+        reasons.push(`Author bonus reduced due to limited genre overlap`);
       } else {
         authorContribution = 0.20;
-        reasons.push(`Same author (${target.author}) with verified genre consistency`);
+        reasons.push(`Same author (${target.author}) with matching genres`);
       }
     }
   }
@@ -576,7 +576,7 @@ export function getRecommendations(
           genreOverlapRatio: 0,
           confidence: 'marginal',
           isSuppressedByThreshold: false,
-          matchReasons: ['Excluded: Non-book item (calendar/postcard/study guide/cassette)'],
+          matchReasons: ['Removed: Non-book item (study guide, calendar, or audio set)'],
         },
         filterStatus: 'filtered_non_book',
       });
@@ -598,7 +598,7 @@ export function getRecommendations(
           genreOverlapRatio: 0,
           confidence: 'marginal',
           isSuppressedByThreshold: false,
-          matchReasons: ['Excluded: Duplicate edition of retained base title'],
+          matchReasons: ['Removed: Duplicate edition of a recommended book'],
         },
         filterStatus: 'filtered_duplicate',
         duplicateOf: candidate.canonicalTitle,
@@ -708,7 +708,7 @@ export function getRecommendations(
           genreOverlapRatio: 0,
           confidence: 'moderate',
           isSuppressedByThreshold: false,
-          matchReasons: ['Popularity Baseline Fallback (Colab Cell 18)'],
+          matchReasons: ['Popular reader favorite'],
         },
         filterStatus: 'retained',
       });

@@ -99,7 +99,7 @@ function mapDocToBook(doc: OpenLibraryDoc): Book | null {
   const subjectHint = (doc.subject || []).slice(0, 4).join(', ');
   const description = subjectHint
     ? `${title} by ${author}${doc.first_publish_year ? ` (${doc.first_publish_year})` : ''}. Key themes: ${subjectHint}.${firstSentence}`
-    : `${title} by ${author}. Indexed via Open Library bibliographic catalog.${firstSentence}`;
+    : `${title} by ${author}. Catalog details sourced from Open Library.${firstSentence}`;
 
   return {
     id: `ol-${cleanKey}`,

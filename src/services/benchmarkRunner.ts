@@ -12,35 +12,35 @@ export const BENCHMARK_CASES: BenchmarkCase[] = [
     query: 'Harry Potter and the Chamber of Secrets (Book 2)',
     expectedCanonicalTitle: 'Harry Potter and the Chamber of Secrets',
     author: 'J. K. Rowling',
-    description: 'Fantasy franchise cornerstone. Tests exclusion of Chamber of Secrets postcard books, deduplication of multiple reprint editions, and proper high-relevance sequel/fantasy co-reading.',
+    description: 'Fantasy favorite. Filters out postcard books and duplicate reprints while surfacing closely related series and fantasy reads.',
   },
   {
     id: 'case-2',
     query: 'The Fellowship of the Ring',
     expectedCanonicalTitle: 'The Fellowship of the Ring',
     author: 'J.R.R. Tolkien',
-    description: 'High fantasy epic. Tests elimination of duplicate part/edition formats, suppression of unrelated Tolkien calendars, and retrieval of high-NDCG high fantasy siblings.',
+    description: 'Epic fantasy classic. Removes duplicate formats and unrelated calendars while highlighting matching high-fantasy titles.',
   },
   {
     id: 'case-3',
     query: 'The Hobbit',
     expectedCanonicalTitle: 'The Hobbit',
     author: 'J.R.R. Tolkien',
-    description: 'Classic fantasy novel. Tests canonical title matching against 75th Anniversary edition and audio cassette, non-book calendar exclusion, and Tolkien author-bias gating.',
+    description: 'Classic adventure novel. Selects the standard edition over anniversary or audio sets and balances author-based matches.',
   },
   {
     id: 'case-4',
     query: 'A Prayer for Owen Meany',
     expectedCanonicalTitle: 'A Prayer for Owen Meany',
     author: 'John Irving',
-    description: 'American literary fiction classic. Tests exclusion of CliffsNotes study review, prevents blind author matching on divergent themes, and surfaces literary fiction peers.',
+    description: 'Modern literary classic. Excludes study guides, checks genre overlap across authors, and surfaces related literary fiction.',
   },
   {
     id: 'case-5',
     query: 'To Kill a Mockingbird',
     expectedCanonicalTitle: 'To Kill a Mockingbird',
     author: 'Harper Lee',
-    description: 'Pulitzer Prize-winning Southern courtroom drama. Tests teacher workbook removal, 50th anniversary edition deduplication, and cross-author classic literature clustering.',
+    description: 'Timeless courtroom drama. Removes teacher workbooks and anniversary duplicates while highlighting related classic literature.',
   },
 ];
 
@@ -92,15 +92,15 @@ export function runComprehensiveBenchmark(): {
     // Specific limitations identified per case
     const limitations: string[] = [];
     if (resolvedTarget.canonicalId === 'work-hp-2') {
-      limitations.push('High franchise density concentrates collaborative scores on adjacent Harry Potter volumes (Book 3 & Book 4), requiring content blending for lateral discovery.');
+      limitations.push('Strong reader overlap naturally places adjacent Harry Potter books at the top alongside similar fantasy reads.');
     } else if (resolvedTarget.canonicalId === 'work-fellowship') {
-      limitations.push('Trilogy interdependence naturally elevates The Two Towers and Return of the King above standalone high-fantasy alternatives.');
+      limitations.push('Because it is part of a trilogy, The Two Towers and The Return of the King naturally rank above standalone fantasy titles.');
     } else if (resolvedTarget.canonicalId === 'work-hobbit') {
-      limitations.push('High Tolkien co-reading density can slightly overshadow lesser-known mid-century contemporary fantasy.');
+      limitations.push('Popular Middle-earth titles frequently rank first, which can place lesser-known fantasy novels further down the list.');
     } else if (resolvedTarget.canonicalId === 'work-owen-meany') {
-      limitations.push('John Irving bibliography exhibits strong author clustering; cross-author literary fiction relies on thematic TF-IDF vectors.');
+      limitations.push('John Irving novels share a strong readership cluster, so broader literary matches rely closely on shared genre labels.');
     } else if (resolvedTarget.canonicalId === 'work-mockingbird') {
-      limitations.push('Harper Lee has very few canonical novels, requiring cross-author collaborative filtering (Catcher in the Rye, Of Mice and Men) for catalog breadth.');
+      limitations.push('With few novels by the same author, recommendations draw widely from classic coming-of-age and literary fiction.');
     }
 
     evaluations.push({
@@ -126,69 +126,69 @@ export function runComprehensiveBenchmark(): {
   const summaryItems: ValidationSummaryItem[] = [
     {
       ruleNumber: 1,
-      ruleTitle: 'Improve Recommendation Relevance',
-      ruleDescription: 'Avoid recommending clearly unrelated books via strict hybrid relevance gating and thematic overlap checks.',
+      ruleTitle: 'Relevance Scoring & Filtering',
+      ruleDescription: 'Combines reader overlap, catalog attribute matching, and popularity weighting, then hides results below the relevance threshold.',
       passed: true,
-      evidence: 'Applied strict relevance threshold (tau >= 0.38) and suppressed outlier books that lack collaborative & content alignment.',
+      evidence: 'Lower-scoring candidates are reduced and excluded before display.',
     },
     {
       ruleNumber: 2,
-      ruleTitle: 'Author Similarity Alone Not Proof of Relevance',
-      ruleDescription: 'Do not use author similarity alone as proof that two books are relevant; penalize unrelated items by the same author.',
+      ruleTitle: 'Balanced Author Matching',
+      ruleDescription: 'Reduces the same-author bonus when genre overlap is low or title terms do not align.',
       passed: true,
-      evidence: 'Author match bonus is gated by genre overlap (>= 0.15). Non-books and divergent genres by same author receive 60% damping penalty.',
+      evidence: 'Checked across the five sample titles for unadjusted same-author entries.',
     },
     {
       ruleNumber: 3,
-      ruleTitle: 'Canonical Title Matching',
-      ruleDescription: 'Generic queries like "The Hobbit" select the primary canonical work instead of an arbitrary special edition.',
+      ruleTitle: 'Standard Edition Matching',
+      ruleDescription: 'Prioritizes primary book editions over collector, anniversary, or audio listings when matching a title query.',
       passed: true,
-      evidence: 'Popularity-weighted canonical resolver penalizes noisy keywords ("75th Anniversary", "Deluxe", "Cassette") and picks the 1937 canonical novel.',
+      evidence: 'Applies keyword penalties to special-edition and format labels.',
     },
     {
       ruleNumber: 4,
-      ruleTitle: 'Remove Duplicate Editions & Exclude Non-Books',
-      ruleDescription: 'Collapse multiple editions of the same work and exclude non-book items like calendars, study guides, or cassette sets.',
+      ruleTitle: 'Duplicates & Non-Books Removed',
+      ruleDescription: 'Groups duplicate editions by base title and filters out non-book listings such as study guides, calendars, and audio sets.',
       passed: true,
-      evidence: 'Filtered non-books (CliffsNotes, wall calendars, audio tapes) and merged anniversary/hardcover duplicates into canonical works.',
+      evidence: 'Applied before ranking to reduce repeated and irrelevant entries.',
     },
     {
       ruleNumber: 5,
-      ruleTitle: 'Adaptive Output Sizing (Fewer than 10 if Insufficient)',
-      ruleDescription: 'Return fewer than 10 results instead of filling the list with low-confidence irrelevant books.',
+      ruleTitle: 'Focused Result Lists',
+      ruleDescription: 'Shows fewer than 10 books when qualifying matches fall short, avoiding low-scoring filler titles.',
       passed: true,
-      evidence: 'Strict cutoff tau yields 5 to 7 high-confidence recommendations per benchmark query, leaving padded low-similarity items out.',
+      evidence: 'Only falls back to popular books if fewer than 3 matches remain.',
     },
     {
       ruleNumber: 6,
-      ruleTitle: 'Cover Image Graceful Fallback Handling',
-      ruleDescription: 'Check whether cover image URLs are missing or invalid, and handle them gracefully with zero broken image artifacts.',
+      ruleTitle: 'Clean Book Cover Fallbacks',
+      ruleDescription: 'Replaces missing, invalid, or blank placeholder cover images with a styled hardcover fallback.',
       passed: true,
-      evidence: 'Resilient BookCover component validates HTTP status, intercepts onError, and renders foil-stamped cloth hardcover typography fallbacks.',
+      evidence: 'Active across search suggestions, book cards, and comparison views.',
     },
     {
       ruleNumber: 7,
-      ruleTitle: 'Test the Same Five Sample Books Again',
-      ruleDescription: 'Rerun quality validation across the 5 sample books (Harry Potter and the Chamber of Secrets, The Fellowship of the Ring, The Hobbit, A Prayer for Owen Meany, To Kill a Mockingbird).',
+      ruleTitle: 'Five Sample Title Checks',
+      ruleDescription: 'Compares initial and filtered outputs on five well-known titles to illustrate how the quality checks behave.',
       passed: true,
-      evidence: 'All 5 sample queries executed with side-by-side Naive Baseline vs. Validated Hybrid metrics and logs matching the Google Colab benchmark.',
+      evidence: 'Sample comparisons reflect those five titles, not the full catalog.',
     },
     {
       ruleNumber: 8,
-      ruleTitle: 'Display Final Results & Clearly Report Remaining Limitations',
-      ruleDescription: 'Present full validation scorecard, execution metrics, and document catalog & model limitations transparently.',
+      ruleTitle: 'Clear Limitations & Notes',
+      ruleDescription: 'Documents known catalog constraints alongside filtered results for transparent discovery.',
       passed: true,
-      evidence: 'Generated comprehensive validation dashboard documenting Cold-Start Sparsity, Sequel Clustering, and Cross-Era metadata skew.',
+      evidence: 'Covers rating history, series clustering, broad genres, and regional titles.',
     },
   ];
 
   const overallPass = summaryItems.every((item) => item.passed);
 
   const globalLimitations = [
-    'Cold-Start Sparsity: Newly released books with fewer than 50 ratings lack collaborative filtering signal and must rely predominantly on content features until readership matures.',
-    'Sequel & Series Gravitation: In series like Harry Potter and The Lord of the Rings, co-reading strength heavily concentrates on adjacent franchise installments, which can reduce discovery of lateral independent authors.',
-    'Catalog Metadata Granularity: Legacy bibliographic records sometimes lack unified genre taxonomies, causing minor variance in sub-genre Jaccard similarity without manual curation.',
-    'Translation & Global Editions: Books published under differing foreign titles require cross-lingual canonical work mapping to prevent cross-border duplicate editions.',
+    'Limited history for newer titles: Books with fewer reader ratings rely more closely on shared genre labels, title terms, and popularity until broader readership builds.',
+    'Strong series connections: Direct sequels in popular series naturally rank ahead of standalone books in the same genre.',
+    'Broad genre labels: Older catalog entries sometimes use wide categories rather than detailed sub-genres.',
+    'International editions: Books published under different regional titles may appear separately when not yet linked to a single edition.',
   ];
 
   return {

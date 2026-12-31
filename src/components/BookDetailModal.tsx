@@ -32,7 +32,7 @@ export const BookDetailModal: React.FC<BookDetailModalProps> = ({
         {/* Modal Top Bar */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-stone-200 dark:border-slate-800">
           <div className="text-xs font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400">
-            Hybrid Recommendation Analysis {targetTitle ? `· For "${targetTitle}"` : ''}
+            Book Details &amp; Match Summary {targetTitle ? `· For “${targetTitle}”` : ''}
           </div>
           <button
             onClick={onClose}
@@ -87,7 +87,7 @@ export const BookDetailModal: React.FC<BookDetailModalProps> = ({
                     className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 transition-colors"
                   >
                     <Search className="w-3.5 h-3.5" />
-                    <span>Recommend Similar Books</span>
+                    <span>Find Similar Books</span>
                   </button>
                 )}
 
@@ -99,12 +99,12 @@ export const BookDetailModal: React.FC<BookDetailModalProps> = ({
                     {isSaved ? (
                       <>
                         <BookmarkCheck className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-                        <span>Saved in Reading Shelf</span>
+                        <span>Saved</span>
                       </>
                     ) : (
                       <>
                         <Bookmark className="w-4 h-4" />
-                        <span>Add to Reading Shelf</span>
+                        <span>Save Book</span>
                       </>
                     )}
                   </button>
@@ -117,54 +117,54 @@ export const BookDetailModal: React.FC<BookDetailModalProps> = ({
           <div className="p-5 bg-stone-50 dark:bg-slate-800/60 rounded-lg border border-stone-200 dark:border-slate-800 space-y-4">
             <div className="flex items-center justify-between">
               <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-stone-700 dark:text-stone-300">
-                Original Hybrid Model Decomposition
+                Why This Book Is Recommended
               </h4>
               <div className="text-xs font-mono tabular-nums font-bold text-stone-900 dark:text-stone-100">
-                Hybrid Score: {scores.hybridScore.toFixed(3)} ({Math.round(scores.hybridScore * 100)}%)
+                Overall Match: {Math.round(scores.hybridScore * 100)}% ({scores.hybridScore.toFixed(3)})
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
               <div className="p-3 bg-white dark:bg-slate-900 rounded border border-stone-200 dark:border-slate-800">
-                <div className="text-stone-500 dark:text-stone-400">Collaborative (CF)</div>
+                <div className="text-stone-500 dark:text-stone-400">Reader Interest</div>
                 <div className="text-base font-mono font-bold text-stone-900 dark:text-stone-100 mt-1 tabular-nums">
                   {scores.cfScore.toFixed(3)}
                 </div>
                 <div className="text-[11px] text-stone-500 mt-1">
-                  Co-reading cosine similarity
+                  Shared reader overlap
                 </div>
               </div>
 
               <div className="p-3 bg-white dark:bg-slate-900 rounded border border-stone-200 dark:border-slate-800">
-                <div className="text-stone-500 dark:text-stone-400">Content-Based (CBF)</div>
+                <div className="text-stone-500 dark:text-stone-400">Content Similarity</div>
                 <div className="text-base font-mono font-bold text-stone-900 dark:text-stone-100 mt-1 tabular-nums">
                   {scores.cbfScore.toFixed(3)}
                 </div>
                 <div className="text-[11px] text-stone-500 mt-1">
-                  Genre & theme vector overlap
+                  Genre &amp; theme alignment
                 </div>
               </div>
 
               <div className="p-3 bg-white dark:bg-slate-900 rounded border border-stone-200 dark:border-slate-800">
-                <div className="text-stone-500 dark:text-stone-400">Author Penalty Gate</div>
+                <div className="text-stone-500 dark:text-stone-400">Author Check</div>
                 <div className="text-base font-mono font-bold mt-1">
                   {scores.authorPenaltyApplied ? (
-                    <span className="text-amber-700 dark:text-amber-400">Damped (Rule 2)</span>
+                    <span className="text-amber-700 dark:text-amber-400">Adjusted</span>
                   ) : scores.authorMatch ? (
-                    <span className="text-emerald-700 dark:text-emerald-400">Consistent</span>
+                    <span className="text-emerald-700 dark:text-emerald-400">Same Author</span>
                   ) : (
-                    <span className="text-stone-600 dark:text-stone-300">Cross-Author</span>
+                    <span className="text-stone-600 dark:text-stone-300">Different Author</span>
                   )}
                 </div>
                 <div className="text-[11px] text-stone-500 mt-1">
-                  {scores.authorPenaltyApplied ? 'Low genre overlap dampens score' : 'No bias distortion'}
+                  {scores.authorPenaltyApplied ? 'Limited genre overlap' : 'Balanced for relevance'}
                 </div>
               </div>
             </div>
 
-            {/* Quality Criteria Auditing Signals */}
+            {/* Match Highlights */}
             <div className="space-y-1.5 pt-2 border-t border-stone-200 dark:border-slate-700/60 text-xs">
-              <div className="font-medium text-stone-700 dark:text-stone-300">Validation Signals:</div>
+              <div className="font-medium text-stone-700 dark:text-stone-300">Match Highlights:</div>
               <ul className="space-y-1 text-stone-600 dark:text-stone-400">
                 {scores.matchReasons.map((reason, idx) => (
                   <li key={idx} className="flex items-center gap-1.5">
@@ -175,7 +175,7 @@ export const BookDetailModal: React.FC<BookDetailModalProps> = ({
                 {scores.authorPenaltyApplied && (
                   <li className="flex items-center gap-1.5 text-amber-700 dark:text-amber-400">
                     <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                    <span>Rule 2 active: Author similarity alone is not accepted as proof of relevance.</span>
+                    <span>Author similarity alone is not used as proof of relevance.</span>
                   </li>
                 )}
               </ul>

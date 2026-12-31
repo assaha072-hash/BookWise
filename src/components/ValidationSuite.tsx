@@ -28,39 +28,50 @@ export const ValidationSuite: React.FC<ValidationSuiteProps> = ({ onSelectBookDe
           <div>
             <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-emerald-700 dark:text-emerald-400 font-semibold">
               <CheckCircle2 className="w-4 h-4" />
-              <span>Final Quality Validation Passed (8 of 8 Rules Verified)</span>
+              <span>Recommendation Quality Overview</span>
             </div>
             <h1 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 dark:text-stone-100 mt-1">
-              Book Recommendation System — Original Hybrid Model Audit
+              Recommendation Quality &amp; Transparency
             </h1>
+            <p className="text-sm font-medium text-stone-700 dark:text-stone-200 mt-1">
+              Better matches. Cleaner results. More meaningful discoveries.
+            </p>
           </div>
-          <div className="flex items-center gap-2 text-xs font-mono bg-stone-100 dark:bg-slate-800 px-3 py-1.5 rounded-lg text-stone-700 dark:text-stone-300">
-            <span>Model: Original Hybrid (CF + CBF)</span>
+          <div className="flex items-center gap-2 text-xs font-mono bg-stone-100 dark:bg-slate-800 px-3 py-1.5 rounded-lg text-stone-700 dark:text-stone-300 shrink-0">
+            <span>8 Quality Standards</span>
             <span>·</span>
-            <span>Dataset: Book-Crossing & Goodreads</span>
+            <span>Quality Checks Applied</span>
           </div>
         </div>
 
         <p className="text-sm text-stone-600 dark:text-stone-300 leading-relaxed max-w-4xl">
-          Comprehensive benchmark audit verifying all 8 quality constraints specified for the Original Hybrid model. Preserves existing trained representations, matrices, and evaluation foundations while eliminating edition noise, author-bias distortions, and irrelevant padding.
+          BookWise applies multiple quality checks to improve recommendation relevance, reduce duplicate editions, and remove irrelevant catalog entries.
         </p>
 
         {/* 8-Point Compliance Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
-          {benchmarkData.summaryItems.map((item) => (
-            <div
-              key={item.ruleNumber}
-              className="p-3.5 bg-stone-50 dark:bg-slate-800/50 rounded-lg border border-stone-200 dark:border-slate-800 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono text-stone-500 font-semibold">
-                    Rule #{item.ruleNumber}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400">
-                    <CheckCircle2 className="w-3 h-3" /> PASS
-                  </span>
-                </div>
+          {benchmarkData.summaryItems.map((item) => {
+            const statusLabel =
+              item.ruleNumber === 1 || item.ruleNumber === 5 || item.ruleNumber === 6
+                ? 'ACTIVE'
+                : item.ruleNumber === 2 || item.ruleNumber === 7
+                ? 'CHECKED'
+                : 'APPLIED';
+
+            return (
+              <div
+                key={item.ruleNumber}
+                className="p-3.5 bg-stone-50 dark:bg-slate-800/50 rounded-lg border border-stone-200 dark:border-slate-800 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-mono text-stone-500 font-semibold">
+                      Standard #{item.ruleNumber}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                      <CheckCircle2 className="w-3 h-3" /> {statusLabel}
+                    </span>
+                  </div>
                 <h4 className="font-serif text-sm font-semibold text-stone-900 dark:text-stone-100 mt-1">
                   {item.ruleTitle}
                 </h4>
@@ -72,7 +83,8 @@ export const ValidationSuite: React.FC<ValidationSuiteProps> = ({ onSelectBookDe
                 {item.evidence}
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
@@ -81,10 +93,10 @@ export const ValidationSuite: React.FC<ValidationSuiteProps> = ({ onSelectBookDe
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <h2 className="font-serif text-2xl font-bold text-stone-900 dark:text-stone-100">
-              Benchmark Testing: The Five Sample Books
+              See the Difference
             </h2>
             <p className="text-xs text-stone-500 dark:text-stone-400">
-              Select any benchmark case to inspect the Side-by-Side comparison (Naive Baseline vs. Validated Hybrid).
+              Compare initial recommendation results with the quality-filtered output.
             </p>
           </div>
 
@@ -111,45 +123,45 @@ export const ValidationSuite: React.FC<ValidationSuiteProps> = ({ onSelectBookDe
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <div className="text-xs font-mono uppercase tracking-wider text-amber-700 dark:text-amber-400 font-semibold">
-                Test Case #{selectedCaseIdx + 1} · Query: "{currentCase.caseInfo.query}"
+                Sample #{selectedCaseIdx + 1} · &ldquo;{currentCase.caseInfo.query}&rdquo;
               </div>
               <h3 className="font-serif text-xl font-bold text-stone-900 dark:text-stone-100 mt-0.5">
-                Target Canonical Work: {currentCase.resolvedTarget.title} ({currentCase.resolvedTarget.year})
+                Selected Edition: {currentCase.resolvedTarget.title} ({currentCase.resolvedTarget.year})
               </h3>
               <p className="text-xs text-stone-600 dark:text-stone-400 mt-1 max-w-2xl">
                 {currentCase.caseInfo.description}
               </p>
             </div>
 
-            {/* Test Metrics KPI Table */}
+            {/* Quality summary KPI tiles */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs font-mono shrink-0">
               <div className="p-2.5 bg-white dark:bg-slate-800 rounded border border-stone-200 dark:border-slate-700">
-                <div className="text-stone-500 text-[10px]">Retained Count</div>
+                <div className="text-stone-500 text-[10px]">Recommended</div>
                 <div className="text-sm font-bold text-stone-900 dark:text-white">
                   {currentCase.metrics.reliableReturnedCount} &le; 10
                 </div>
-                <div className="text-[9px] text-emerald-600 dark:text-emerald-400">Rule 5 Compliant</div>
+                <div className="text-[9px] text-emerald-600 dark:text-emerald-400">Up to 10 Shown</div>
               </div>
               <div className="p-2.5 bg-white dark:bg-slate-800 rounded border border-stone-200 dark:border-slate-700">
-                <div className="text-stone-500 text-[10px]">Duplicates Purged</div>
+                <div className="text-stone-500 text-[10px]">Duplicates Removed</div>
                 <div className="text-sm font-bold text-indigo-600 dark:text-indigo-400">
                   {currentCase.metrics.duplicatesEliminated}
                 </div>
-                <div className="text-[9px] text-stone-500">Rule 4 Compliant</div>
+                <div className="text-[9px] text-stone-500">Unique Titles</div>
               </div>
               <div className="p-2.5 bg-white dark:bg-slate-800 rounded border border-stone-200 dark:border-slate-700">
-                <div className="text-stone-500 text-[10px]">Non-Books Purged</div>
+                <div className="text-stone-500 text-[10px]">Non-Books Removed</div>
                 <div className="text-sm font-bold text-rose-600 dark:text-rose-400">
                   {currentCase.metrics.nonBooksRemoved}
                 </div>
-                <div className="text-[9px] text-stone-500">Rule 4 Compliant</div>
+                <div className="text-[9px] text-stone-500">Books Only</div>
               </div>
               <div className="p-2.5 bg-white dark:bg-slate-800 rounded border border-stone-200 dark:border-slate-700">
-                <div className="text-stone-500 text-[10px]">Author Bias Gate</div>
+                <div className="text-stone-500 text-[10px]">Author Balance</div>
                 <div className="text-sm font-bold text-emerald-600 dark:text-emerald-400">
-                  Passed
+                  {currentCase.metrics.authorBiasDamped ? 'Checked' : 'Unadjusted'}
                 </div>
-                <div className="text-[9px] text-stone-500">Rule 2 Compliant</div>
+                <div className="text-[9px] text-stone-500">Overlap Check</div>
               </div>
             </div>
           </div>
@@ -161,15 +173,15 @@ export const ValidationSuite: React.FC<ValidationSuiteProps> = ({ onSelectBookDe
               <div className="flex items-center justify-between pb-2 border-b border-rose-200 dark:border-rose-900/40">
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-rose-900 dark:text-rose-300">
                   <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400" />
-                  <span>Before: Naive Baseline (Unvalidated)</span>
+                  <span>Before: Initial Results</span>
                 </div>
                 <span className="text-[10px] font-mono text-rose-700 dark:text-rose-400">
-                  High Noise & Flaws
+                  Unfiltered Output
                 </span>
               </div>
 
               <div className="text-xs text-rose-800 dark:text-rose-300 leading-snug">
-                Picks noisy special editions, permits non-books (calendars/study notes), trusts author match blindly, and forces 10 low-similarity results.
+                Includes special editions, non-book entries (such as calendars or study guides), unadjusted same-author matches, and lower-scoring items.
               </div>
 
               <div className="space-y-2 max-h-[380px] overflow-y-auto pr-1">
@@ -196,7 +208,7 @@ export const ValidationSuite: React.FC<ValidationSuiteProps> = ({ onSelectBookDe
                       </div>
                       {item.book.isNonBookItem && (
                         <span className="text-[10px] text-rose-600 font-bold block">
-                          Non-Book Noise
+                          Non-Book Item
                         </span>
                       )}
                       {item.book.editionType === 'special_edition' && (
@@ -215,15 +227,15 @@ export const ValidationSuite: React.FC<ValidationSuiteProps> = ({ onSelectBookDe
               <div className="flex items-center justify-between pb-2 border-b border-emerald-200 dark:border-emerald-900/40">
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-900 dark:text-emerald-300">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                  <span>After: Validated Original Hybrid</span>
+                  <span>After: Quality-Filtered Results</span>
                 </div>
                 <span className="text-[10px] font-mono text-emerald-700 dark:text-emerald-400">
-                  8-Point Quality Guard Active
+                  Quality Checks Applied
                 </span>
               </div>
 
               <div className="text-xs text-emerald-800 dark:text-emerald-300 leading-snug">
-                Resolves canonical novel, removes all duplicates, purges non-books, dampens author bias, and returns {currentCase.validatedOutputs.length} verified titles.
+                Selects a standard edition, removes duplicate and non-book entries, adjusts author-only matches, and returns {currentCase.validatedOutputs.length} filtered recommendations.
               </div>
 
               <div className="space-y-2 max-h-[380px] overflow-y-auto pr-1">
@@ -250,7 +262,7 @@ export const ValidationSuite: React.FC<ValidationSuiteProps> = ({ onSelectBookDe
                         {(item.scores.hybridScore * 100).toFixed(0)}%
                       </div>
                       <div className="text-[10px] text-stone-500 font-mono">
-                        CF {(item.scores.cfScore * 100).toFixed(0)}% / CBF {(item.scores.cbfScore * 100).toFixed(0)}%
+                        Readers {(item.scores.cfScore * 100).toFixed(0)}% / Content {(item.scores.cbfScore * 100).toFixed(0)}%
                       </div>
                     </div>
                   </div>
@@ -265,55 +277,55 @@ export const ValidationSuite: React.FC<ValidationSuiteProps> = ({ onSelectBookDe
       <div className="p-6 sm:p-8 bg-stone-100 dark:bg-slate-900/90 rounded-2xl border border-stone-200 dark:border-slate-800 space-y-4">
         <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-stone-600 dark:text-stone-400 font-semibold">
           <ShieldAlert className="w-4 h-4 text-amber-600" />
-          <span>Criterion 8: Formal Limitations & Residual Boundaries Report</span>
+          <span>Transparency</span>
         </div>
 
         <h3 className="font-serif text-xl font-bold text-stone-900 dark:text-stone-100">
-          Transparent Model & Dataset Limitations
+          Limitations &amp; Considerations
         </h3>
 
         <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed max-w-3xl">
-          While the quality validation confirms significant improvements across relevance, deduplication, and title disambiguation, the following intrinsic boundaries of the Original Hybrid formulation and training dataset remain:
+          Quality checks improve result clarity and relevance, though a few inherent limitations remain:
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 text-xs">
           <div className="p-4 bg-white dark:bg-slate-800 rounded-xl border border-stone-200 dark:border-slate-700 space-y-1.5">
             <h4 className="font-semibold text-stone-900 dark:text-stone-100 flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-              1. Cold-Start Sparsity for Newly Cataloged Books
+              1. Limited History for Newer Titles
             </h4>
             <p className="text-stone-600 dark:text-stone-300 leading-relaxed">
-              Titles with fewer than 50 recorded user ratings in the collaborative interaction matrix lack robust co-reading vectors. For such items, the model automatically increases content weight (CBF), which may slightly favor linguistic token similarity over genuine reader community affinity.
+              Books with fewer ratings have less reader-overlap history. For those titles, rankings rely more heavily on shared genre labels, title terms, and popularity until more ratings exist.
             </p>
           </div>
 
           <div className="p-4 bg-white dark:bg-slate-800 rounded-xl border border-stone-200 dark:border-slate-700 space-y-1.5">
             <h4 className="font-semibold text-stone-900 dark:text-stone-100 flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-              2. Franchise & Sequel Gravitational Pull
+              2. Strong Series Connections
             </h4>
             <p className="text-stone-600 dark:text-stone-300 leading-relaxed">
-              In multi-volume fantasy series (such as Tolkien's Middle-earth or Rowling's Wizarding World), sequel co-reading frequencies naturally outstrip standalone external works. While deduplication prevents multiple editions of the exact same work, direct narrative sequels rightfully command high collaborative ranks.
+              In multi-book series such as Harry Potter or The Lord of the Rings, readers commonly continue to adjacent installments. As a result, direct sequels often rank ahead of standalone books in the same genre.
             </p>
           </div>
 
           <div className="p-4 bg-white dark:bg-slate-800 rounded-xl border border-stone-200 dark:border-slate-700 space-y-1.5">
             <h4 className="font-semibold text-stone-900 dark:text-stone-100 flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-              3. Legacy Bibliographic Metadata Granularity
+              3. Broad Genre Labels
             </h4>
             <p className="text-stone-600 dark:text-stone-300 leading-relaxed">
-              Standard Book-Crossing catalog dumps historically lack granular sub-genre tags (e.g., distinguishing "Hard Sci-Fi" from "Space Opera" or "Southern Gothic" from general "Historical Fiction"). The hybrid engine supplements this with NLP feature tokenization.
+              Older catalog records often use general genres instead of specific sub-genres, which can make similarity scores less precise between closely related categories.
             </p>
           </div>
 
           <div className="p-4 bg-white dark:bg-slate-800 rounded-xl border border-stone-200 dark:border-slate-700 space-y-1.5">
             <h4 className="font-semibold text-stone-900 dark:text-stone-100 flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-              4. Cross-Border & Foreign Title Disambiguation
+              4. International &amp; Translated Titles
             </h4>
             <p className="text-stone-600 dark:text-stone-300 leading-relaxed">
-              Books with differing international translations (e.g., "Harry Potter and the Philosopher's Stone" in the UK vs "Sorcerer's Stone" in the US) require persistent canonical ID mapping. Without unified ISBN-13 master registries, translation editions could theoretically duplicate if not mapped.
+              Books published under different regional titles (for example, UK and US editions) may appear separately when catalog records are not linked under a single edition name.
             </p>
           </div>
         </div>

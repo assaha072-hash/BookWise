@@ -39,7 +39,7 @@ export const BookCard: React.FC<BookCardProps> = ({
               e.stopPropagation();
               onToggleSave(book.id);
             }}
-            aria-label={isSaved ? 'Remove from reading shelf' : 'Save to reading shelf'}
+            aria-label={isSaved ? 'Remove from saved books' : 'Save book'}
             className="absolute top-3 right-3 p-1.5 text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100 transition-colors rounded-md"
           >
             {isSaved ? (
@@ -86,9 +86,9 @@ export const BookCard: React.FC<BookCardProps> = ({
           </div>
 
           <div className="flex items-center gap-2 text-[11px] font-mono text-stone-500 dark:text-stone-400">
-            <span title="Collaborative Filtering score">CF {Math.round(scores.cfScore * 100)}%</span>
+            <span title="Reader interest similarity">Readers {Math.round(scores.cfScore * 100)}%</span>
             <span aria-hidden="true">/</span>
-            <span title="Content-Based Filtering score">CBF {Math.round(scores.cbfScore * 100)}%</span>
+            <span title="Content and theme similarity">Content {Math.round(scores.cbfScore * 100)}%</span>
             <Info className="w-3.5 h-3.5 ml-0.5 opacity-60 group-hover:opacity-100" />
           </div>
         </div>

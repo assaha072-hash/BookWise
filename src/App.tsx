@@ -92,9 +92,7 @@ export default function App() {
               BookWise
             </span>
             <span>·</span>
-            <span>Original Hybrid Recommender</span>
-            <span>·</span>
-            <span>Google Colab &amp; Book-Crossing</span>
+            <span>Book Discovery &amp; Recommendations</span>
           </div>
 
           <div className="flex items-center gap-4">
@@ -108,7 +106,7 @@ export default function App() {
               onClick={() => setActiveTab('validation')}
               className="hover:text-stone-900 dark:hover:text-white transition-colors"
             >
-              8 Quality Criteria Audit
+              Recommendation Quality
             </button>
             <span className="text-stone-400">© 2026</span>
           </div>

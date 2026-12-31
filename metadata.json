@@ -1,6 +1,6 @@
 {
   "name": "BookWise",
-  "description": "Production Book Recommendation System with Original Hybrid Collaborative & Content-Based Filtering, Canonical Title Matching, and Quality Validation Benchmark.",
+  "description": "BookWise helps you discover your next great read with thoughtful recommendations connected by reader interests and content similarity.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

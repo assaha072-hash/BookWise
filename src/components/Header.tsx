@@ -47,7 +47,7 @@ export const Header: React.FC<HeaderProps> = ({
                 : 'hover:text-stone-900 dark:hover:text-stone-200'
             }`}
           >
-            Quality Validation (8 Rules)
+            Recommendation Quality
           </button>
         </nav>
 
@@ -55,7 +55,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="flex items-center gap-3 shrink-0">
           <button
             onClick={onToggleTheme}
-            aria-label="Toggle dark mode"
+            aria-label="Toggle color theme"
             className="p-2 text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white rounded-lg transition-colors"
           >
             {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
@@ -66,7 +66,7 @@ export const Header: React.FC<HeaderProps> = ({
             className="px-4 py-2 text-xs font-medium text-white bg-stone-900 dark:bg-stone-100 dark:text-stone-900 rounded-lg hover:bg-stone-800 dark:hover:bg-white transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1.5"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Validate 5 Samples</span>
+            <span>Run Quality Check</span>
           </button>
         </div>
       </div>
@@ -83,7 +83,7 @@ export const Header: React.FC<HeaderProps> = ({
           onClick={() => onSelectTab('validation')}
           className={`py-1 whitespace-nowrap ${activeTab === 'validation' ? 'text-stone-900 dark:text-white font-semibold' : ''}`}
         >
-          Quality Validation (8 Rules)
+          Recommendation Quality
         </button>
       </div>
     </header>
